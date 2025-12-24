@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glassmorphism Currency Converter</title>
+    <style>
+        /* 1. Reset and Fonts */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            
+            /* 2. Advanced Color Grading: Animated Gradient Background */
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a2e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            
+            /* Centering */
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        /* 3. The Glass Card Effect */
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            width: 400px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            animation: floatIn 0.8s ease-out forwards;
+        }
+
+        /* Title Style (Added for visual balance) */
+        h1 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .currency-container {
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 15px;
+        }
+
+        /* 4. Styled Dropdowns */
+        .currency-container select {
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .currency-container select:hover {
+            background: rgba(0, 0, 0, 0.5);
+            border-color: #4facfe;
+        }
+
+        /* 5. Styled Inputs */
+        .currency-container input {
+            border: 0;
+            background: transparent;
+            font-size: 28px;
+            text-align: right;
+            color: #fff;
+            width: 50%;
+            font-weight: bold;
+            border-bottom: 2px solid transparent;
+            transition: border-bottom-color 0.3s ease;
+        }
+
+        /* Remove spin buttons on number input */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .currency-container input:focus {
+            outline: none;
+            border-bottom-color: #4facfe;
+        }
+
+        .exchange-rate {
+            font-size: 16px;
+            font-weight: 400;
+            margin-top: 25px;
+            color: #b3c7d6;
+            letter-spacing: 0.5px;
+        }
+
+        /* 6. Animations Keyframes */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Currency Converter</h1>
+        
+        <div class="currency-container">
+            <select id="currency-one">
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="INR">INR</option>
+                <option value="GBP">GBP</option>
+                <option value="JPY">JPY</option>
+            </select>
+            <input type="number" id="amount-one" placeholder="0" value="1">
+        </div>
+
+        <div class="currency-container">
+            <select id="currency-two">
+                <option value="INR" selected>INR</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="JPY">JPY</option>
+            </select>
+            <input type="number" id="amount-two" placeholder="0">
+        </div>
+
+        <div class="exchange-rate" id="rate">
+            1 USD = 83.12 INR
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

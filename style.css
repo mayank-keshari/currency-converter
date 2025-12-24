@@ -1,0 +1,114 @@
+/* 1. Reset and Fonts */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Cleaner than Courier */
+  
+  /* 2. Advanced Color Grading: Animated Gradient Background */
+  background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a2e);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  
+  /* Centering */
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+/* 3. The Glass Card Effect */
+.container {
+  /* Semi-transparent background */
+  background: rgba(255, 255, 255, 0.1);
+  /* The "Blur" magic */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+  width: 350px; /* Fixed width for stability */
+  
+  /* Deep shadow for pop */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  
+  /* Entry Animation */
+  animation: floatIn 0.8s ease-out forwards;
+}
+
+.currency-container {
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 20px;
+}
+
+/* 4. Styled Dropdowns */
+.currency-container select {
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.currency-container select:hover {
+  background: rgba(0, 0, 0, 0.5);
+  border-color: #4facfe; /* Highlight color on hover */
+}
+
+/* 5. Styled Inputs */
+.currency-container input {
+  border: 0;
+  background: transparent;
+  font-size: 30px;
+  text-align: right;
+  color: #fff;
+  width: 50%;
+  font-weight: bold;
+  
+  /* Bottom border animation setup */
+  border-bottom: 2px solid transparent;
+  transition: border-bottom-color 0.3s ease;
+}
+
+.currency-container input:focus {
+  outline: none;
+  border-bottom-color: #4facfe; /* Neon blue glow on focus */
+}
+
+.exchange-rate {
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 20px;
+  color: #b3c7d6; /* Slightly softer white */
+  letter-spacing: 1px;
+}
+
+/* 6. Animations Keyframes */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes floatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
